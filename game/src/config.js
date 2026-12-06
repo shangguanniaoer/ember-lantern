@@ -80,4 +80,4 @@ export const DIALOGUE = {
 };
 
 export const WIN_TITLE = 'The lantern burns again!';
-export const WIN_SUB = 'Ember lit the old lantern, and the clearing glows warm through the night.';
+export const WIN_SUB = 'The clearing glows warm through the night.';

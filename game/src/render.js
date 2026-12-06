@@ -28,7 +28,7 @@ export function render(ctx, state) {
   drawGround(ctx);
   drawFireflies(ctx, t, state.fireflyCaught);
   drawTopBranch(ctx, t);
-  drawLog(ctx, t, state.hasTinder);
+  drawLog(ctx, t, !state.hasTinder);
   drawOwl(ctx, t, state.owlTalking);
   drawLantern(ctx, t, state.lanternLit, t * 0.6);
 
@@ -123,8 +123,8 @@ export function render(ctx, state) {
   ctx.fillStyle = P.textDim;
   ctx.font = '600 14px system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Pack', 318, 654);
-  ctx.fillText('1–4 select · Tab cycle · H hint · M mute', 318, 694);
+  ctx.fillText('1–4 select · Tab cycle', 660, 664);
+  ctx.fillText('H hint · M mute', 660, 694);
   for (const r of slotRects(state)) {
     const selected = state.selected === r.id;
     ctx.fillStyle = selected ? 'rgba(255,207,94,0.25)' : 'rgba(255,255,255,0.08)';
@@ -146,27 +146,27 @@ export function render(ctx, state) {
     ctx.fillStyle = 'rgba(12, 6, 24, 0.55)';
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     ctx.fillStyle = P.panel;
-    roundRect(ctx, 340, 220, 600, 260, 16);
+    roundRect(ctx, 270, 230, 470, 250, 16);
     ctx.fill();
     ctx.strokeStyle = P.gold;
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.textAlign = 'center';
     ctx.fillStyle = P.gold;
-    ctx.font = '700 34px system-ui, sans-serif';
-    ctx.fillText(s.title, 640, 285);
+    ctx.font = '700 30px system-ui, sans-serif';
+    ctx.fillText(s.title, 505, 290);
     ctx.fillStyle = P.text;
-    ctx.font = '17px system-ui, sans-serif';
-    ctx.fillText(s.sub, 640, 325);
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillText(s.sub, 505, 328);
     ctx.font = '600 19px system-ui, sans-serif';
-    ctx.fillText(`Time ${s.time}   ·   Clicks ${s.clicks}`, 640, 365);
+    ctx.fillText(`Time ${s.time}   ·   Clicks ${s.clicks}`, 505, 366);
     ctx.fillStyle = P.gold;
-    roundRect(ctx, 540, 395, 200, 52, 12);
+    roundRect(ctx, 405, 392, 200, 52, 12);
     ctx.fill();
     ctx.fillStyle = '#241505';
     ctx.font = '700 20px system-ui, sans-serif';
-    ctx.fillText('Play again', 640, 428);
-    state.winButton = { x: 540, y: 395, w: 200, h: 52 };
+    ctx.fillText('Play again', 505, 425);
+    state.winButton = { x: 405, y: 392, w: 200, h: 52 };
   } else {
     state.winButton = null;
   }
